@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:fragment="navbar">
+
+<nav class="navbar">
+    <div class="container">
+        <a th:href="@{/}" class="navbar__brand">FoodDelivery</a>
+
+        <ul class="navbar__menu">
+            <li><a th:href="@{/}" class="navbar__link">Home</a></li>
+           <li><a th:href="@{/buyer/orders}" class="navbar__link">Comenzi</a></li>
+
+            <li><a th:href="@{/auth/login}" class="navbar__link">Login/Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+</html>

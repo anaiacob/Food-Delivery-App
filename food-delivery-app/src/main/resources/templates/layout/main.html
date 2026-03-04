@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ro"
+      xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(content)">
+
+<head>
+    <th:block th:replace="fragments/head :: head"></th:block>
+</head>
+
+<body>
+
+<th:block th:replace="fragments/navbar :: navbar"></th:block>
+
+<main>
+    <div class="container">
+        <th:block th:replace="${content}"></th:block>
+    </div>
+</main>
+
+<th:block th:replace="fragments/footer :: footer"></th:block>
+
+<th:block th:replace="fragments/scripts :: scripts"></th:block>
+
+</body>
+</html>

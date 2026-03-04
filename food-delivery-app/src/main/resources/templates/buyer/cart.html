@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/main :: layout(~{::section})">
+<section>
+
+    <div class="admin-header">
+        <h1 class="admin-title">Coșul meu</h1>
+
+        <div class="admin-actions">
+            <a th:href="@{/buyer/home}" class="btn btn--outline">Continuă cumpărăturile</a>
+        </div>
+    </div>
+
+    <div class="mb-3" th:if="${info}">
+        <div class="alert alert-success" th:text="${info}"></div>
+    </div>
+
+    <div th:if="${items == null or #lists.isEmpty(items)}">
+        <p>Coșul este gol.</p>
+    </div>
+
+    <table class="admin-table" th:if="${items != null and !#lists.isEmpty(items)}">
+        <thead>
+        <tr>
+            <th>Produs</th>
+            <th>Cantitate</th>
+            <th>Preț</th>
+            <th>Subtotal</th>
+            <th>Acțiuni</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="item : ${items}">
+            <td th:text="${item.productName}">Produs</td>
+
+            <td>
+                <form th:action="@{/buyer/cart/update/{id}(id=${item.productId})}"
+                      method="post"
+                      style="display:flex; gap:10px; align-items:center;">
+                    <input type="number"
+                           name="quantity"
+                           min="1"
+                           th:value="${item.quantity}"
+                           style="width:90px;">
+                    <button type="submit" class="btn btn--outline btn--small">Update</button>
+                </form>
+            </td>
+
+            <td th:text="${item.price} + ' RON'">0</td>
+            <td th:text="${item.total} + ' RON'">0</td>
+
+            <td>
+                <form th:action="@{/buyer/cart/delete/{id}(id=${item.productId})}"
+                      method="post">
+                    <button type="submit"
+                            class="btn btn--danger btn--small"
+                            onclick="return confirm('Ștergi produsul din coș?');">
+                        Șterge
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="mt-3" th:if="${items != null and !#lists.isEmpty(items)}">
+        <h3>Subtotal: <span th:text="${subtotal} + ' RON'">0</span></h3>
+        <h2>Total: <span th:text="${total} + ' RON'">0</span></h2>
+
+        <form th:action="@{/buyer/cart/order}" method="post" class="mt-2">
+            <button type="submit" class="btn btn--primary"
+                    onclick="return confirm('Plasezi comanda?');">
+                Plasează comanda
+            </button>
+        </form>
+    </div>
+
+</section>
+</html>

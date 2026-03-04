@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/main :: layout(~{::section})">
+
+<section class="auth-container card">
+
+    <h1 class="auth-title">Creare cont</h1>
+
+    <form class="auth-form"
+          th:action="@{/auth/register}"
+          method="post">
+
+        <div class="form-group">
+            <label for="username" class="form-label">Username</label>
+            <input type="text"
+                   id="username"
+                   name="username"
+                   class="form-input"
+                   autocomplete="username"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="password" class="form-label">Parolă</label>
+            <input type="password"
+                   id="password"
+                   name="password"
+                   class="form-input"
+                   autocomplete="new-password"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword" class="form-label">
+                Confirmă parola
+            </label>
+            <input type="password"
+                   id="confirmPassword"
+                   name="confirmPassword"
+                   class="form-input"
+                   autocomplete="new-password"
+                   required>
+        </div>
+
+        <div class="auth-actions">
+            <button type="submit" class="btn btn--primary">
+                Creează cont
+            </button>
+
+            <a th:href="@{/auth/login}" class="auth-link">
+                Ai deja cont?
+            </a>
+        </div>
+
+        <p th:if="${error}"
+           class="form-error mt-2"
+           th:text="${error}">
+        </p>
+
+        <p th:if="${success}"
+           class="form-success mt-2"
+           th:text="${success}">
+        </p>
+
+    </form>
+
+</section>
+
+</html>

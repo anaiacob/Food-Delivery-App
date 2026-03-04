@@ -1,0 +1,48 @@
+/* Layout global */
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+/* Container standard */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+}
+
+/* Main content */
+main {
+    min-height: calc(100vh - 120px);
+    padding: var(--space-4) 0;
+}
+
+/* Titluri */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--space-3);
+}
+
+p {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
+}
+
+/* Link-uri */
+a:hover {
+    color: var(--color-primary);
+}
+
+/* Utilitare */
+.text-center {
+    text-align: center;
+}
+
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-5 { margin-top: var(--space-5); }

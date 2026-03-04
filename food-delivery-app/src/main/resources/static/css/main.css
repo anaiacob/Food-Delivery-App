@@ -1,0 +1,19 @@
+/* MAIN CSS ENTRY POINT */
+
+/* Base (global foundation) */
+@import "base/reset.css";
+@import "base/variables.css";
+@import "base/layout.css";
+
+/* Components (reusable UI) */
+@import "components/navbar.css";
+@import "components/footer.css";
+@import "components/buttons.css";
+@import "components/forms.css";
+@import "components/cards.css";
+
+/* Pages (page-specific styles) */
+@import "pages/auth.css";
+@import "pages/admin.css";
+@import "pages/buyer.css";
+@import "pages/restaurant.css";

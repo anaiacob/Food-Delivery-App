@@ -1,0 +1,40 @@
+/* Admin pages */
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+}
+
+.admin-title {
+    font-size: var(--font-size-xl);
+}
+
+.admin-actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+/* Tables */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    font-size: var(--font-size-sm);
+}
+
+.admin-table th {
+    background-color: var(--color-bg);
+    font-weight: 600;
+}
+
+.admin-table tr:hover {
+    background-color: rgba(0,0,0,0.02);
+}

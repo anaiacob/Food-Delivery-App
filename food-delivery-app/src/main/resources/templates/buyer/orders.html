@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/main :: layout(~{::section})">
+
+<section>
+
+    <div class="admin-header">
+        <h1 class="admin-title">Comenzi</h1>
+
+        <div class="admin-actions">
+            <a th:href="@{/buyer/home}" class="btn btn--outline">
+                Înapoi la Home
+            </a>
+        </div>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>Nr. comandă</th>
+            <th>User</th>
+            <th>Total</th>
+            <th>Data</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="order : ${orders}">
+            <td th:text="${order.orderId}">1</td>
+            <td th:text="${order.username}">user</td>
+            <td th:text="${order.total} + ' RON'">0</td>
+            <td th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}">
+                data
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</section>
+</html>

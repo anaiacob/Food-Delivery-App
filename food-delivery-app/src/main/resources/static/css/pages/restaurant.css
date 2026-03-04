@@ -1,0 +1,30 @@
+/* Restaurant pages */
+
+.restaurant-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+}
+
+.restaurant-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.restaurant-menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.restaurant-menu-item__info {
+    display: flex;
+    flex-direction: column;
+}
+
+.restaurant-menu-item__price {
+    font-weight: 600;
+    color: var(--color-primary);
+}

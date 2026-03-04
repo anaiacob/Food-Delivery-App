@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/main :: layout(~{::section})">
+
+<section>
+    <div class="admin-header">
+        <h1 class="admin-title">Admin Dashboard</h1>
+    </div>
+
+    <div class="buyer-grid">
+
+        <div class="card">
+            <h3 class="card__title">Restaurante</h3>
+            <p class="card__content">
+                Gestionare restaurante și utilizatori.
+            </p>
+            <a th:href="@{/admin/restaurant}" class="btn btn--primary mt-2">
+                Vezi restaurante
+            </a>
+        </div>
+
+        <div class="card">
+            <h3 class="card__title">Produse</h3>
+            <p class="card__content">
+                Administrare produse.
+            </p>
+            <a th:href="@{/admin/products}" class="btn btn--primary mt-2">
+                Vezi produse
+            </a>
+        </div>
+
+        <div class="card">
+            <h3 class="card__title">Comenzi</h3>
+            <p class="card__content">
+                Monitorizare comenzi.
+            </p>
+            <a th:href="@{/admin/orders}" class="btn btn--primary mt-2">
+                Vezi comenzi
+            </a>
+        </div>
+
+    </div>
+</section>
+
+</html>

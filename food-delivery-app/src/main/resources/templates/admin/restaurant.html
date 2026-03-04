@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/main :: layout(~{::section})">
+
+<section>
+
+    <div class="admin-header">
+        <h1 class="admin-title">Restaurante</h1>
+
+        <div class="admin-actions">
+            <a th:href="@{/admin/dashboard}" class="btn btn--outline">
+                Înapoi
+            </a>
+        </div>
+    </div>
+
+    <form method="get" class="mb-3">
+        <input type="text"
+               name="search"
+               placeholder="Caută restaurant..."
+               th:value="${search}">
+        <button class="btn btn--primary btn--small">Caută</button>
+    </form>
+
+    <div class="card mb-3">
+        <h3 class="card__title">Adaugă restaurant</h3>
+
+        <form th:action="@{/admin/restaurant/add}" method="post" class="auth-form">
+            <input type="text" name="name" placeholder="Nume restaurant" required>
+            <input type="text" name="description" placeholder="Descriere">
+            <button class="btn btn--primary">Adaugă</button>
+        </form>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nume</th>
+            <th>Descriere</th>
+            <th>Produse</th>
+            <th>Acțiuni</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="restaurant : ${restaurants}">
+            <form th:action="@{/admin/restaurant/edit/{id}(id=${restaurant.id})}"
+                  method="post">
+
+                <td th:text="${restaurant.id}"></td>
+
+                <td>
+                    <input type="text"
+                           name="name"
+                           th:value="${restaurant.name}">
+                </td>
+
+                <td>
+                    <input type="text"
+                           name="description"
+                           th:value="${restaurant.description}">
+                </td>
+
+                <td>
+                    <a th:href="@{/admin/products/{id}(id=${restaurant.id})}"
+                       class="btn btn--outline btn--small">
+                        Produse
+                    </a>
+                </td>
+
+                <td>
+                    <button class="btn btn--primary btn--small">Salvează</button>
+            </form>
+
+            <form th:action="@{/admin/restaurant/delete/{id}(id=${restaurant.id})}"
+                  method="post"
+                  style="display:inline">
+                <button class="btn btn--danger btn--small"
+                        onclick="return confirm('Ștergi restaurantul?')">
+                    Șterge
+                </button>
+            </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</section>
+
+</html>

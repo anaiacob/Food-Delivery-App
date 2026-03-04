@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/main :: layout(~{::section})">
+
+<section>
+
+    <div class="admin-header">
+        <h1 class="admin-title">Produse – Restaurante</h1>
+
+        <div class="admin-actions">
+            <a th:href="@{/admin/dashboard}" class="btn btn--outline">
+                Înapoi
+            </a>
+        </div>
+    </div>
+
+    <form method="get" class="mb-3">
+        <input type="text"
+               name="search"
+               placeholder="Caută restaurant..."
+               th:value="${search}">
+        <button class="btn btn--primary btn--small">Caută</button>
+    </form>
+
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nume restaurant</th>
+            <th>Acțiune</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="restaurant : ${restaurants}">
+            <td th:text="${restaurant.id}"></td>
+            <td th:text="${restaurant.name}"></td>
+            <td>
+                <a th:href="@{/admin/products/{id}(id=${restaurant.id})}"
+                   class="btn btn--primary btn--small">
+                    Vezi produse
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</section>
+
+</html>

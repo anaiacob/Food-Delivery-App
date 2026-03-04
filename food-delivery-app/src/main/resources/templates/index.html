@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/main :: layout(~{::section})">
+
+<section>
+    <div class="buyer-hero">
+        <h1>Food Delivery App</h1>
+        <p>
+            Comandă rapid mâncarea ta preferată de la restaurantele locale.
+        </p>
+
+        <div class="mt-3">
+            <a th:href="@{/auth/login}" class="btn btn--primary">
+                Autentificare
+            </a>
+
+            <a th:href="@{/auth/register}" class="btn btn--outline">
+                Creează cont
+            </a>
+        </div>
+    </div>
+
+    <div class="buyer-grid mt-5">
+        <div class="card">
+            <h3 class="card__title">Restaurante locale</h3>
+            <p class="card__content">
+                Alege dintr-o varietate de restaurante din orașul tău.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3 class="card__title">Comenzi rapide</h3>
+            <p class="card__content">
+                Plasează comanda în câteva secunde, fără complicații.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3 class="card__title">Livrare sigură</h3>
+            <p class="card__content">
+                Urmărește comenzile și bucură-te de mâncare caldă.
+            </p>
+        </div>
+    </div>
+</section>
+
+</html>

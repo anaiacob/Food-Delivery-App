@@ -1,0 +1,38 @@
+/* Navbar component */
+
+.navbar {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.navbar__brand {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.navbar__menu {
+    display: flex;
+    gap: var(--space-4);
+}
+
+.navbar__link {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--border-radius-sm);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar__link:hover {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+}

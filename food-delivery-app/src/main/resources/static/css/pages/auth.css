@@ -1,0 +1,24 @@
+/* Auth pages: login / register */
+
+.auth-container {
+    max-width: 420px;
+    margin: 4rem auto;
+    padding: var(--space-4);
+}
+
+.auth-title {
+    text-align: center;
+    margin-bottom: var(--space-4);
+}
+
+.auth-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-3);
+}
+
+.auth-link {
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+}

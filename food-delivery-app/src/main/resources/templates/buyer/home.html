@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/main :: layout(~{::section})">
+<section>
+
+    <div class="admin-header">
+        <h1 class="admin-title">Restaurante</h1>
+    </div>
+
+    <div class="mb-3" th:if="${success}">
+        <div class="alert alert-success" th:text="${success}"></div>
+    </div>
+
+    <form method="get" th:action="@{/buyer/home}" class="mb-3" style="display:flex; gap:10px; align-items:center;">
+        <input type="text"
+               name="search"
+               placeholder="Caută restaurant după nume..."
+               th:value="${search}"
+               style="max-width:420px; width:100%;">
+        <button type="submit" class="btn btn--primary btn--small">Caută</button>
+        <a th:href="@{/buyer/home}" class="btn btn--outline btn--small">Reset</a>
+        <a th:href="@{/buyer/cart}" class="btn btn--primary btn--small">Vezi coș</a>
+    </form>
+
+    <div class="buyer-grid">
+        <div class="card" th:each="r : ${restaurants}">
+            <h3 th:text="${r.name}">Restaurant</h3>
+            <p th:text="${r.description}">Descriere</p>
+
+            <a class="btn btn--primary mt-2"
+               th:href="@{/buyer/restaurant/{id}/menu(id=${r.id})}">
+                Order here
+            </a>
+        </div>
+    </div>
+
+    <p class="mt-3" th:if="${restaurants == null or #lists.isEmpty(restaurants)}">
+        Nu am găsit restaurante.
+    </p>
+
+</section>
+</html>

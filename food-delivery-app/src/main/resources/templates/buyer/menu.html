@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/main :: layout(~{::section})">
+<section>
+
+    <div class="admin-header">
+        <div>
+            <h1 class="admin-title" th:text="'Meniu – ' + ${restaurant.name}">Meniu</h1>
+            <p th:text="${restaurant.description}"></p>
+        </div>
+
+        <div class="admin-actions">
+            <a th:href="@{/buyer/home}" class="btn btn--outline">Înapoi la restaurante</a>
+            <a th:href="@{/buyer/cart}" class="btn btn--primary">Vezi coș</a>
+        </div>
+    </div>
+
+    <div class="buyer-grid">
+
+        <div class="card product-card" th:each="p : ${products}">
+            <h3 th:text="${p.name}">Produs</h3>
+
+            <p th:text="${p.description}">Descriere produs</p>
+
+            <p class="product-card__price" th:text="${p.price} + ' RON'">0 RON</p>
+
+            <form th:action="@{/buyer/cart/add/{id}(id=${p.id})}" method="post">
+                <button type="submit" class="btn btn--primary">Adaugă în coș</button>
+            </form>
+        </div>
+
+    </div>
+
+    <p class="mt-3" th:if="${products == null or #lists.isEmpty(products)}">
+        Acest restaurant nu are produse.
+    </p>
+
+</section>
+</html>
